@@ -16,7 +16,7 @@
         <div class="flex-1 bg-[#1a1f2e] p-10 flex flex-col justify-center">
 
             <h1 class="font-serif text-3xl text-[#e8e3d5] mb-1 tracking-tight" style="font-family: 'DM Serif Display', serif;">
-                Mi Aplicación
+                Remindly
             </h1>
             <p class="text-sm text-gray-500 font-light mb-10">Bienvenido de vuelta</p>
 
