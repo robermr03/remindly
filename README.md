@@ -104,24 +104,30 @@ mailpit
 8. Entra en `http://localhost:8000`
 
 ## 🔄 Flujo de la aplicación
+
+```
 Usuario crea recordatorio
-→ Se calcula next_run_at según tipo y zona horaria
-→ Scheduler ejecuta reminders:check cada minuto
-→ Command detecta recordatorios pendientes
-→ Lanza Job SendReminderNotification
-→ Job envía email y guarda log
-→ Se actualiza next_run_at o se desactiva
+    → Se calcula next_run_at según tipo y zona horaria
+    → Scheduler ejecuta reminders:check cada minuto
+    → Command detecta recordatorios pendientes
+    → Lanza Job SendReminderNotification
+    → Job envía email y guarda log
+    → Se actualiza next_run_at o se desactiva
+```
 
 ## 📁 Estructura relevante
+
+<pre>
 app/
-├── Console/Commands/CheckReminders.php    # Command principal
+├── Console/Commands/CheckReminders.php      # Command principal
 ├── Http/Controllers/ReminderController.php
-├── Jobs/SendReminderNotification.php      # Job de envío
-├── Mail/ReminderNotification.php          # Mailable
+├── Jobs/SendReminderNotification.php        # Job de envío
+├── Mail/ReminderNotification.php            # Mailable
 ├── Models/
 │   ├── Reminder.php
 │   └── ReminderLog.php
-└── Policies/ReminderPolicy.php            # Autorización
+└── Policies/ReminderPolicy.php              # Autorización
+</pre>
 
 ## 📸 Capturas
 ![Login](screenshots/login.png)
